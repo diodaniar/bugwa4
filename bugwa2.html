@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BUG WA </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --glass: rgba(20, 25, 45, 0.62);
+      --accent: #00f0ff;
+      --accent-glow: rgba(0, 240, 255, 0.18);
+      --danger: #ff2d55;
+      --text: #f0f4ff;
+      --text-muted: #a0b0ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background-image: 
+        radial-gradient(circle at 20% 40%, rgba(0,240,255,0.09) 0%, transparent 45%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 36px 28px;
+      box-shadow: 
+        0 20px 70px rgba(0,0,0,0.65),
+        0 0 0 1px rgba(0,240,255,0.1) inset;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 30%, var(--accent-glow) 70%, transparent);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(90deg, #00f0ff, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      letter-spacing: 1.5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+    }
+
+    .input-group {
+      margin-bottom: 32px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 18px;
+      border: 1px solid rgba(0,240,255,0.15);
+      border-radius: 14px;
+      background: rgba(30,40,60,0.55);
+      color: white;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,240,255,0.22);
+      background: rgba(30,40,60,0.75);
+    }
+
+    .bug-options {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .bug-option {
+      background: rgba(30,40,60,0.45);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      font-weight: 500;
+      font-size: 1.05rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .bug-option:hover {
+      background: rgba(0,240,255,0.15);
+      border-color: rgba(0,240,255,0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    }
+
+    .bug-option.active {
+      background: linear-gradient(135deg, rgba(0,240,255,0.3), rgba(0,240,255,0.15));
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 0 25px rgba(0,240,255,0.3);
+    }
+
+    .send-button {
+      width: 100%;
+      padding: 18px;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(90deg, #ff2d55, #ff5e7a);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 12px 35px rgba(255,45,85,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .send-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 50px rgba(255,45,85,0.55);
+    }
+
+    .send-button:active {
+      transform: translateY(1px);
+    }
+
+    .send-button::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transition: 0.7s;
+    }
+
+    .send-button:hover::before {
+      left: 100%;
+    }
+
+    #status {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.98rem;
+      min-height: 30px;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    #status.show {
+      opacity: 1;
+    }
+
+    .success { color: #00f0ff; }
+    .error   { color: #ff6b81; }
+
+    @media (max-width: 480px) {
+      .container { padding: 32px 24px; }
+      h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>BUG WA BY MARSHEL</h1>
+  <div class="subtitle">EXP: 2030-07-6-11</div>
+
+  <div class="input-group">
+    <label>Nomor Target (628xxxxxxxxxx)</label>
+    <input type="text" id="nomor" placeholder="62xxxxxxxxxxx" maxlength="15" autocomplete="off"/>
+  </div>
+
+  <div class="bug-options">
+    <div class="bug-option" data-bug="CRASH HARD">CRASH HARD</div>
+    <div class="bug-option" data-bug="BLANK HARD">BLANK HARD</div>
+  </div>
+
+  <button class="send-button" id="kirim">KIRIM BUG</button>
+
+  <div id="status"></div>
+</div>
+
+<script>
+  const nomorInput = document.getElementById('nomor');
+  const kirimBtn = document.getElementById('kirim');
+  const statusEl = document.getElementById('status');
+  const bugOptions = document.querySelectorAll('.bug-option');
+
+  let selectedBug = null;
+
+  bugOptions.forEach(opt => {
+    opt.addEventListener('click', () => {
+      bugOptions.forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      selectedBug = opt.dataset.bug;
+    });
+  });
+
+  kirimBtn.addEventListener('click', () => {
+    const nomor = nomorInput.value.trim().replace(/\s+/g, '');
+
+    if (!nomor) {
+      showStatus("Masukkan nomor target dulu", "error");
+      return;
+    }
+
+    if (!/^(62|0|\+62)[0-9]{9,13}$/.test(nomor)) {
+      showStatus("Nomor tidak valid (contoh: 6281234567890)", "error");
+      return;
+    }
+
+    if (!selectedBug) {
+      showStatus("Pilih salah satu jenis bug", "error");
+      return;
+    }
+
+    // simulasi proses
+    statusEl.classList.remove('show');
+    kirimBtn.disabled = true;
+    kirimBtn.textContent = "MENGEKSEKUSI...";
+
+    setTimeout(() => {
+      showStatus(`Bug "${selectedBug}" berhasil dikirim ke ${nomor} ✅`, "success");
+      kirimBtn.disabled = false;
+      kirimBtn.textContent = "KIRIM BUG";
+    }, 2200);
+  });
+
+  function showStatus(msg, type) {
+    statusEl.textContent = msg;
+    statusEl.className = type;
+    statusEl.classList.add('show');
+  }
+</script>
+
+</body>
+</html>
